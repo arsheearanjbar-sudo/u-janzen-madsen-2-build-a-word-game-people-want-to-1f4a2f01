@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lofty Letters — spell words, lift your balloon</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>LOFTY <span>LETTERS</span></h1>
+    <span class="tag">spell words &middot; lift the balloon &middot; outrun the fog</span>
+    <div class="stats">
+      <span>Score <b id="score">0</b></span>
+      <span>Words <b id="wordcount">0</b></span>
+      <span class="time">Time <b id="time">90</b>s</span>
+    </div>
+  </header>
+
+  <div id="sky">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div id="balloon"><div class="envelope"></div><div class="basket"></div></div>
+    <div id="fog"></div>
+    <div class="skyline" id="skyline">Balloon 12 &middot; Fog 0</div>
+  </div>
+
+  <div id="tray-wrap"><div id="tray"></div></div>
+
+  <div id="wordbar">
+    <div id="word"><span class="hint">click letters to spell a word</span></div>
+    <button class="action" id="submit">SUBMIT &#8629;</button>
+    <button class="action clear" id="clear">CLEAR</button>
+  </div>
+
+  <div id="feedback"></div>
+
+  <div id="found"><b>Words found:</b> <span id="found-list">none yet — your first word lifts the balloon!</span></div>
+</div>
+
+<div class="overlay" id="title-overlay">
+  <div class="card">
+    <h2>LOFTY <span>LETTERS</span></h2>
+    <p class="big">Letters are raining into your tray. Spell words from them to lift your balloon above the rising fog — and stay up there for 90 seconds.</p>
+    <ul class="rules">
+      <li><b>Click letters</b> in the tray to spell a word (3+ letters), then press <b>SUBMIT</b> or Enter. A real word clears its tiles and lifts the balloon by its length.</li>
+      <li><b>Score:</b> a word of length N is worth N &times; N &times; 10 points. Longer words lift you higher.</li>
+      <li><b>The fog rises</b> every 5 seconds. A word that is not a word costs you: the fog jumps a step. A column that fills up eats the next falling letter and the fog surges.</li>
+      <li><b>Survive 90 seconds</b> with your balloon above the fog and you win — with a bonus for every step of sky you kept.</li>
+    </ul>
+    <p class="keys">Mouse: click tiles to spell &middot; Keyboard: type a letter to pick it, Backspace to unpick, Enter to submit, Esc to clear.</p>
+    <button class="big" id="start">START FLYING</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="end-overlay">
+  <div class="card">
+    <h2 id="end-title">You outran the fog!</h2>
+    <p id="end-reason"></p>
+    <p class="stats-line">Final score: <b id="end-score">0</b></p>
+    <p class="stats-line">Words found: <b id="end-words">0</b> &middot; Longest word: <b id="end-longest">—</b></p>
+    <p class="stats-line">Balloon height: <b id="end-height">0</b></p>
+    <button class="big" id="again">FLY AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
